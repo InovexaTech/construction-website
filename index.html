@@ -27,9 +27,12 @@
       <a href="#areas">Areas We Serve</a>
       <a href="#contact" class="nav-cta">Get a Quote</a>
     </nav>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+<div class="nav-scrim" id="navScrim"></div>
 
 <section class="hero">
   <div class="wrap hero-inner">
@@ -43,23 +46,85 @@
       </div>
       <div class="hero-meta">
         <div><div class="num">4</div><div class="lbl">Towns served</div></div>
-        <div><div class="num">12+</div><div class="lbl">Engineers & tradespeople</div></div>
+        <div><div class="num">12+</div><div class="lbl">Engineers &amp; tradespeople</div></div>
         <div><div class="num">24hr</div><div class="lbl">Quote turnaround</div></div>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="visual-card">
-        <svg viewBox="0 0 380 340" xmlns="http://www.w3.org/2000/svg">
-          <path class="bp-line" d="M60 300 L60 190 L120 190 L120 120 L200 120 L200 60 L280 60 L280 300 Z"/>
-          <path class="bp-line" d="M280 300 L320 300 L320 150 L280 150"/>
-          <rect class="bp-win" x="78" y="260" width="20" height="26" rx="2"/>
-          <rect class="bp-win" x="138" y="260" width="20" height="26" rx="2"/>
-          <rect class="bp-win" x="138" y="215" width="20" height="26" rx="2"/>
-          <rect class="bp-win" x="218" y="215" width="20" height="26" rx="2"/>
-          <rect class="bp-win" x="218" y="155" width="20" height="26" rx="2"/>
-          <rect class="bp-win" x="292" y="175" width="16" height="22" rx="2"/>
-          <rect class="bp-win" x="292" y="225" width="16" height="22" rx="2"/>
-          <rect class="bp-door" x="105" y="255" width="26" height="45"/>
+      <div class="iso-stage">
+        <div class="iso-badge">Foundation poured</div>
+        <div class="iso-badge iso-badge-2">On schedule</div>
+        <svg class="iso-svg" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric illustration of a building under construction">
+          <defs>
+            <linearGradient id="isoTopGrad" x1="20" y1="20" x2="180" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#EAF3FE"/>
+              <stop offset="1" stop-color="#BFDBFB"/>
+            </linearGradient>
+            <linearGradient id="isoLeftGrad" x1="20" y1="62" x2="100" y2="300" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#0071E3"/>
+              <stop offset="1" stop-color="#0058B0"/>
+            </linearGradient>
+            <linearGradient id="isoRightGrad" x1="180" y1="62" x2="100" y2="300" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#1D8AF0"/>
+              <stop offset="1" stop-color="#0060C0"/>
+            </linearGradient>
+            <linearGradient id="isoWinGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#EAF3FE" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#9CC7F2" stop-opacity=".85"/>
+            </linearGradient>
+            <linearGradient id="isoBlock2Grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FBE3D0"/>
+              <stop offset="1" stop-color="#F3C39B"/>
+            </linearGradient>
+            <radialGradient id="isoGroundGrad" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#0A2540" stop-opacity=".14"/>
+              <stop offset="1" stop-color="#0A2540" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- ground shadow -->
+          <ellipse class="iso-ground" cx="100" cy="298" rx="112" ry="20"/>
+
+          <!-- secondary low block (right, behind) for depth -->
+          <polygon class="iso-block-2" points="150,150 190,172 190,240 150,218"/>
+          <polygon points="150,150 190,172 172,182 132,160" fill="#FCEBDB"/>
+          <polygon points="132,160 172,182 172,250 132,228" fill="#F6CFA9"/>
+
+          <!-- crane -->
+          <path class="iso-crane-line" d="M18 300 L18 40 L92 40"/>
+          <path class="iso-crane-line" d="M18 58 L44 40"/>
+          <path class="iso-crane-cable" d="M78 40 L78 78"/>
+          <rect x="70" y="78" width="16" height="10" rx="1.5" fill="#0071E3"/>
+
+          <!-- main isometric building -->
+          <polygon class="iso-left" points="20,62 100,104 100,300 20,258"/>
+          <polygon class="iso-right" points="100,104 180,62 180,258 100,300"/>
+          <polygon class="iso-top" points="100,20 180,62 100,104 20,62"/>
+          <polygon class="iso-outline" points="100,20 180,62 100,104 20,62"/>
+
+          <!-- roofline detail -->
+          <polygon points="80,42 120,42 140,53 100,53 " fill="#D8E9FC" opacity=".7"/>
+
+          <!-- left face windows -->
+          <polygon class="iso-win iso-win-l" points="29.6,86.6 56.8,100.9 56.8,134.7 29.6,120.5"/>
+          <polygon class="iso-win iso-win-l" points="63.2,104.3 90.4,118.6 90.4,152.4 63.2,138.1"/>
+          <polygon class="iso-win iso-win-l" points="29.6,130.2 56.8,144.5 56.8,178.3 29.6,164.1"/>
+          <polygon class="iso-win iso-win-l" points="63.2,147.9 90.4,162.2 90.4,196.0 63.2,181.7"/>
+          <polygon class="iso-win iso-win-l" points="29.6,173.9 56.8,188.1 56.8,221.9 29.6,207.7"/>
+          <polygon class="iso-win iso-win-l" points="63.2,191.5 90.4,205.8 90.4,239.6 63.2,225.3"/>
+
+          <!-- left face door -->
+          <polygon class="iso-door" points="48.8,233.9 71.2,245.7 71.2,284.9 48.8,273.1"/>
+
+          <!-- right face windows -->
+          <polygon class="iso-win iso-win-r" points="109.6,118.6 136.8,104.3 136.8,138.1 109.6,152.4"/>
+          <polygon class="iso-win iso-win-r" points="143.2,100.9 170.4,86.6 170.4,120.4 143.2,134.7"/>
+          <polygon class="iso-win iso-win-r" points="109.6,162.2 136.8,147.9 136.8,181.7 109.6,196.0"/>
+          <polygon class="iso-win iso-win-r" points="143.2,144.5 170.4,130.2 170.4,164.1 143.2,178.3"/>
+          <polygon class="iso-win iso-win-r" points="109.6,205.8 136.8,191.5 136.8,225.3 109.6,239.6"/>
+          <polygon class="iso-win iso-win-r" points="143.2,188.1 170.4,173.9 170.4,207.7 143.2,221.9"/>
+          <polygon class="iso-win iso-win-r" points="109.6,249.4 136.8,235.1 136.8,268.9 109.6,283.2"/>
+          <polygon class="iso-win iso-win-r" points="143.2,231.8 170.4,217.5 170.4,251.3 143.2,265.6"/>
         </svg>
       </div>
     </div>
